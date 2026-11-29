@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fe4cJpRslavBOaGSbvxDITczHkPAeuI+XOnNHnyAlWE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hzRT/d3y8x1FYFGM2RzhSduBw/KZkl1tuPl5H8cINRA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Прокат «Перевал»</title>
 <meta name="description" content="Прокат автомобилей от 2 000 ₽ в сутки. Подача в аэропорт и по городу, без скрытых доплат.">
 <meta name="robots" content="noindex">
@@ -94,7 +94,9 @@ section{padding:112px 0}
 .car[aria-pressed=true]{border-color:var(--accent);background:#151924}
 .car .top{display:flex;justify-content:space-between;align-items:center}
 .car .cls{font-size:13px;color:var(--t3)}
-.car svg.sil{width:100%;height:96px;margin:16px 0 12px;color:var(--t2)}
+.car img.ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:16px 0 12px;background:var(--raised)}
+.credits{margin-top:8px;font-size:12px}
+.credits a{color:var(--t2)}
 .car h3{font-size:18px;font-weight:500}
 .car .spec{font-size:13px;color:var(--t3);margin-top:4px}
 .car .pr{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
@@ -164,10 +166,6 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="sil-rio" viewBox="0 0 240 90"><path d="M30 72V62Q30 56 38 55L72 49Q88 32 104 25Q110 22 118 22H142Q152 22 160 28L178 45L202 47Q210 48 210 57V72H185A15 15 0 0 0 155 72H85A15 15 0 0 0 55 72Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M88 45Q98 34 108 29L126 28V45ZM132 28H148Q154 28 158 32L168 45H132Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".6"/><circle cx="70" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="170" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="170" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
-  <symbol id="sil-solaris" viewBox="0 0 240 90"><path d="M22 72V62Q22 56 30 55L70 49Q86 31 110 25Q138 20 160 29Q180 39 194 48L210 50Q218 52 218 60V72H191A15 15 0 0 0 161 72H79A15 15 0 0 0 49 72Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 46Q96 34 112 30L130 29V46ZM136 29Q152 29 163 35L180 46H136Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".6"/><circle cx="64" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="64" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="176" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="176" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
-  <symbol id="sil-camry" viewBox="0 0 240 90"><path d="M10 72V62Q10 55 18 54L66 48L98 30Q104 26 114 26H150Q160 26 168 32L198 48L222 52Q230 54 230 62V72H197A15 15 0 0 0 167 72H75A15 15 0 0 0 45 72Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M78 46L100 33H132V46ZM138 33H163L186 46H138Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".6"/><circle cx="60" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="182" cy="72" r="12" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="182" cy="72" r="5.0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
-  <symbol id="sil-rav4" viewBox="0 0 240 90"><path d="M16 64V50Q16 42 24 41L66 37L90 20Q94 17 100 17H190Q198 17 202 22L214 38Q222 40 222 48V64H197A17 17 0 0 0 163 64H79A17 17 0 0 0 45 64Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M78 36L96 22H130V36ZM136 22H168V36H136ZM174 22H190Q195 22 198 26L206 36H174Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".6"/><path d="M104 17V13H186V17" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".6"/><path d="M41 64A21 21 0 0 1 83 64M159 64A21 21 0 0 1 201 64" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="62" cy="66" r="14" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="62" cy="66" r="5.9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="180" cy="66" r="14" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><circle cx="180" cy="66" r="5.9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
 </svg>
 
 <header>
@@ -280,6 +278,7 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
       <div><b>Адрес</b>ул. Примерная, 5</div>
     </div>
     <p class="demo">Демо-проект для портфолио. Компания и контакты вымышлены, бронь никуда не отправляется.</p>
+    <p class="credits">Фото автомобилей: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg" rel="noopener" target="_blank">Kia Rio</a> — RL GNZLZ from Chile (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg" rel="noopener" target="_blank">Hyundai Solaris</a> — RG72 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg" rel="noopener" target="_blank">Toyota Camry</a> — Alexander-93 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg" rel="noopener" target="_blank">Toyota RAV4</a> — Alexander Migl (CC BY-SA 4.0). Кадрированы, номера размыты.</p>
   </div>
 </footer>
 
@@ -311,17 +310,17 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
   document.querySelectorAll('a[href="#policy"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pol.showModal();}));
   document.getElementById('policy-x').addEventListener('click',()=>pol.close());
   const cars=[
-    {id:'rio',name:'Kia Rio',cls:'Эконом',spec:'1.6, автомат, 5 мест',p:[2500,2300,2000],sil:'sil-rio',plate:'А 214 ВК'},
-    {id:'sol',name:'Hyundai Solaris',cls:'Эконом',spec:'1.6, автомат, 5 мест',p:[2700,2450,2150],sil:'sil-solaris',plate:'В 508 МО'},
-    {id:'cam',name:'Toyota Camry',cls:'Бизнес',spec:'2.5, автомат, 5 мест',p:[5500,5000,4500],sil:'sil-camry',plate:'Е 777 РТ'},
-    {id:'rav',name:'Toyota RAV4',cls:'Кроссовер',spec:'2.0, полный привод',p:[6000,5500,4900],sil:'sil-rav4',plate:'К 031 СН'}
+    {id:'rio',name:'Kia Rio',cls:'Эконом',spec:'1.6, автомат, 5 мест',p:[2500,2300,2000],img:'img/rio.webp',plate:'А 214 ВК'},
+    {id:'sol',name:'Hyundai Solaris',cls:'Эконом',spec:'1.6, автомат, 5 мест',p:[2700,2450,2150],img:'img/sol.webp',plate:'В 508 МО'},
+    {id:'cam',name:'Toyota Camry',cls:'Бизнес',spec:'2.5, автомат, 5 мест',p:[5500,5000,4500],img:'img/cam.webp',plate:'Е 777 РТ'},
+    {id:'rav',name:'Toyota RAV4',cls:'Кроссовер',spec:'2.0, полный привод',p:[6000,5500,4900],img:'img/rav.webp',plate:'К 031 СН'}
   ];
   const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
   const sel=document.getElementById('car'), fleet=document.getElementById('fleet'), ptbl=document.getElementById('ptbl');
   cars.forEach(c=>{
     sel.add(new Option(c.name+' — от '+fmt(c.p[2])+'/сут',c.id));
     const b=document.createElement('button'); b.type='button'; b.className='car'; b.dataset.id=c.id; b.setAttribute('aria-pressed','false');
-    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div><svg class="sil" aria-hidden="true"><use href="#'+c.sil+'"/></svg><h3>'+c.name+'</h3><div class="spec">'+c.spec+'</div><div class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></div>';
+    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div><img class="ph" src="'+c.img+'" alt="" width="640" height="360" loading="lazy"><h3>'+c.name+'</h3><div class="spec">'+c.spec+'</div><div class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></div>';
     b.onclick=()=>{sel.value=c.id; calc(); document.getElementById('bron').scrollIntoView({behavior:'smooth',block:'center'});};
     fleet.appendChild(b);
     ptbl.insertAdjacentHTML('beforeend','<tr><td>'+c.name+'</td><td>'+c.p[0].toLocaleString('ru-RU')+'</td><td>'+c.p[1].toLocaleString('ru-RU')+'</td><td>'+c.p[2].toLocaleString('ru-RU')+'</td></tr>');

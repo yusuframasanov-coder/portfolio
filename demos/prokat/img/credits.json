@@ -1,0 +1,26 @@
+{
+ "rio": {
+  "file": "Kia Rio4 1.4 EX sedan 2018.jpg",
+  "author": "RL GNZLZ from Chile",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg"
+ },
+ "sol": {
+  "file": "Hyundai Solaris (HCR) en Tjumeno.jpg",
+  "author": "RG72",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg"
+ },
+ "cam": {
+  "file": "Toyota Camry (XV70) IMG 9081.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg"
+ },
+ "rav": {
+  "file": "Toyota RAV4 (XA50) IMG 1998.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg"
+ }
+}
