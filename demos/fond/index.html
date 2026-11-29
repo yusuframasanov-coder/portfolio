@@ -65,7 +65,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 .bar i{display:block;height:100%;background:var(--accent);border-radius:5px;width:0;transition:width .9s var(--ease)}
 .bar-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--t3);margin-top:8px;font-variant-numeric:tabular-nums}
 .need{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
-.need h4{font-weight:500;font-size:14px;margin-bottom:10px}
+.need .need-h{font-weight:500;font-size:14px;margin-bottom:10px}
 .need-row{display:grid;grid-template-columns:1fr 120px 64px;gap:12px;align-items:center;font-size:14px;padding:6px 0}
 .need-row .mini{height:4px;border-radius:2px;background:var(--raised);overflow:hidden}
 .need-row .mini i{display:block;height:100%;background:var(--grain)}
@@ -190,7 +190,7 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
     <div class="bar"><i id="bar"></i></div>
     <div class="bar-meta"><span>78 % плана</span><span>осталось 88 наборов</span></div>
     <div class="need">
-      <h4>Чего не хватает на этой неделе</h4>
+      <p class="need-h">Чего не хватает на этой неделе</p>
       <div class="need-row"><span>Подсолнечное масло</span><span class="mini"><i style="width:34%"></i></span><span>34 %</span></div>
       <div class="need-row"><span>Гречка</span><span class="mini"><i style="width:52%"></i></span><span>52 %</span></div>
       <div class="need-row"><span>Тушёнка говяжья</span><span class="mini"><i style="width:61%"></i></span><span>61 %</span></div>
