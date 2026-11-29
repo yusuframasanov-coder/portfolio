@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NndqGgPB1Dzxko1TZiJRtZDA2BL7CHY9eRVMTGiOIf4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Бланк доверенности</title>
 <meta name="description" content="Заполните поля — доверенность в простой письменной форме соберётся сама. Скачайте PDF и распечатайте. Данные не покидают ваш браузер.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бланк доверенности">
+<meta property="og:description" content="Заполните поля — доверенность в простой письменной форме соберётся сама. Скачайте PDF и распечатайте. Данные не покидают ваш браузер.">
+<meta property="og:url" content="https://yusuframasanov-coder.github.io/portfolio/demos/doverennost/">
+<meta property="og:image" content="https://yusuframasanov-coder.github.io/portfolio/og/doverennost.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -100,6 +110,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
   .v{background:none!important;padding:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[aria-invalid=true]{border-color:#b4321f!important}
 </style>
 </head>
 <body>
@@ -116,7 +127,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
 </header>
 
 <div class="app">
-  <form class="form" id="f" autocomplete="off" onsubmit="return false">
+  <form class="form" id="f" autocomplete="off">
     <div class="intro">
       <h1>Доверенность на получение документов и почты</h1>
       <p>Заполняйте поля — текст документа собирается сам. Готовый документ можно сохранить в PDF и распечатать.</p>
@@ -125,7 +136,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
 
     <fieldset><legend><b>1</b>Кто доверяет</legend>
       <label class="fl"><span>Фамилия, имя, отчество</span><input name="fio1" placeholder="Иванов Иван Иванович"></label>
-      <label class="fl"><span>Дата рождения</span><input name="bd1" type="date"></label>
+      <label class="fl"><span>Дата рождения</span><input name="bd1" type="date" min="1900-01-01"></label>
       <div class="g3"><label class="fl"><span>Серия</span><input name="ps1" inputmode="numeric" maxlength="5" placeholder="00 00"></label><label class="fl"><span>Номер паспорта</span><input name="pn1" inputmode="numeric" maxlength="6" placeholder="000000"></label></div>
       <label class="fl"><span>Адрес регистрации</span><input name="ad1" placeholder="г. Москва, ул. Примерная, д. 1, кв. 1"></label>
     </fieldset>
@@ -176,6 +187,9 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
 (function(){
   const f=document.getElementById('f'), mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const now=new Date();
+  f.addEventListener('submit',e=>e.preventDefault());
+  const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  f.bd1.max=today;
   document.getElementById('today').textContent='«'+now.getDate()+'» '+mon[now.getMonth()]+' '+now.getFullYear()+' г.';
   const terms={'1':'один год','6м':'шесть месяцев','3':'три года'};
   const fields=['fio1','bd1','ps1','pn1','ad1','fio2','ps2','pn2','city','term','pw'];
@@ -184,7 +198,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
   ['ps1','ps2'].forEach(n=>f[n].addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+' '+d.slice(2):d;}));
   ['pn1','pn2'].forEach(n=>f[n].addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);}));
   function val(k){
-    if(k==='bd1'){const v=f.bd1.value; if(!v)return ''; const d=new Date(v); return d.getDate()+' '+mon[d.getMonth()]+' '+d.getFullYear();}
+    if(k==='bd1'){const v=f.bd1.value, bad=!!v&&(v>today||v<'1900-01-01'); f.bd1.setAttribute('aria-invalid',bad); if(!v||bad)return ''; const a=v.split('-'); return +a[2]+' '+mon[a[1]-1]+' '+a[0];}
     if(k==='term')return terms[f.term.value];
     return (f[k].value||'').trim();
   }

@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HqMPoPcav2kt8qnnSvk2u7SYwqW4LxcAaUFBEl0NWG4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Бюро «Параграф»</title>
 <meta name="description" content="Проверка и составление договоров, претензии, регистрация ИП и ООО. Консультация 30 минут — 2 000 ₽.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бюро «Параграф»">
+<meta property="og:description" content="Проверка и составление договоров, претензии, регистрация ИП и ООО. Консультация 30 минут — 2 000 ₽.">
+<meta property="og:url" content="https://yusuframasanov-coder.github.io/portfolio/demos/yurist/">
+<meta property="og:image" content="https://yusuframasanov-coder.github.io/portfolio/og/yurist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -169,6 +179,13 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(
   .doc{padding:24px 20px 32px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+dialog#policy{margin:auto;max-height:calc(100% - 32px);overflow:auto;max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);color:var(--t1);font:inherit}
+dialog#policy::backdrop{background:rgba(0,0,0,.5)}
+dialog#policy h2{font-size:20px;line-height:1.3;margin-bottom:12px;font-weight:500}
+dialog#policy ol{padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--t2)}
+dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
+#policy-x{margin-top:20px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--t1);font:inherit;cursor:pointer}
+[aria-invalid=true]{border-color:#b4321f!important}
 </style>
 </head>
 <body>
@@ -193,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(
     </ul>
     <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
     <a class="btn btn-p btn-sm" href="#zapis">Записаться</a>
-    <button class="menu-btn" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')"><svg class="i"><use href="#i-menu"/></svg></button>
+    <button class="menu-btn" id="menu-btn" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
@@ -285,7 +302,7 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(
         <select id="tp" style="margin-bottom:16px">
           <option>Проверить договор</option><option>Составить договор</option><option>Долг или претензия</option><option>Регистрация бизнеса</option><option>Другое</option>
         </select>
-        <label class="consent"><input type="checkbox" id="cs"><span>Согласен на обработку персональных данных по <a href="#" onclick="return false">политике конфиденциальности</a></span></label>
+        <label class="consent"><input type="checkbox" id="cs"><span>Согласен на обработку персональных данных по <a href="#policy">политике конфиденциальности</a></span></label>
         <div class="err" id="er">Заполните имя, телефон и отметьте согласие</div>
         <div class="sum">
           <span id="sumtx">Выберите день и время</span>
@@ -319,14 +336,41 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(
     <div class="foot">
       <div><b>§ Параграф</b>Юридическое бюро для малого бизнеса</div>
       <div><b>Контакты</b>+7 900 000-00-00<br>info@paragraf.example</div>
-      <div><b>Документы</b><a href="#" onclick="return false">Политика конфиденциальности</a></div>
+      <div><b>Документы</b><a href="#policy">Политика конфиденциальности</a></div>
     </div>
     <p class="demo">Демо-проект для портфолио. Бюро, адрес и телефон вымышлены, заявки никуда не отправляются.</p>
   </div>
 </footer>
 
+<dialog id="policy" aria-labelledby="policy-h">
+  <h2 id="policy-h">Политика обработки персональных данных</h2>
+  <ol>
+    <li>Оператор — Бюро «Параграф».</li>
+    <li>Какие данные: имя и телефон, которые вы указали в форме.</li>
+    <li>Зачем: перезвонить и подтвердить запись на консультацию. Для рассылок и рекламы не используем.</li>
+    <li>Храним не дольше 6 месяцев после последнего обращения, на серверах в России. Третьим лицам не передаём.</li>
+    <li>Вы можете узнать, какие данные у нас есть, исправить их, удалить или отозвать согласие — письмом на info@paragraf.example.</li>
+  </ol>
+  <p>Образец для демо-проекта по 152-ФЗ. Форма на этом сайте никуда не отправляет данные.</p>
+  <button type="button" id="policy-x">Закрыть</button>
+</dialog>
 <script>
 (function(){
+  const okPhone=v=>{const d=v.replace(/\D/g,'');return d.length===10||(d.length===11&&/^[78]/.test(d));};
+  const okName=v=>/^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё '-]{1,39}$/.test(v.trim());
+  function contactsError(){
+    const nm=document.getElementById('nm'), ph=document.getElementById('ph');
+    nm.setAttribute('aria-invalid',!okName(nm.value)); ph.setAttribute('aria-invalid',!okPhone(ph.value));
+    if(!okName(nm.value))return 'Напишите имя буквами';
+    if(!okPhone(ph.value))return 'Проверьте телефон: 10–11 цифр, например +7 900 000-00-00';
+    if(!document.getElementById('cs').checked)return 'Отметьте согласие на обработку данных';
+    return '';
+  }
+  const pol=document.getElementById('policy');
+  document.querySelectorAll('a[href="#policy"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pol.showModal();}));
+  document.getElementById('policy-x').addEventListener('click',()=>pol.close());
+  const mb=document.getElementById('menu-btn');
+  mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('open')));
   const days=document.getElementById('days'),times=document.getElementById('times');
   const wd=['вс','пн','вт','ср','чт','пт','сб'], mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   let selD=null, selT=null;
@@ -358,10 +402,10 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(
   days.firstChild.click();
   document.getElementById('f').addEventListener('submit',e=>{
     e.preventDefault();
-    const nm=document.getElementById('nm').value.trim(), ph=document.getElementById('ph').value.replace(/\D/g,''), cs=document.getElementById('cs').checked;
+    const nm=document.getElementById('nm').value.trim();
     const er=document.getElementById('er');
     if(!selT){er.textContent='Выберите время консультации';er.style.display='block';return;}
-    if(!nm||ph.length<10||!cs){er.textContent='Заполните имя, телефон и отметьте согласие';er.style.display='block';return;}
+    const ce=contactsError(); if(ce){er.textContent=ce;er.style.display='block';return;}
     er.style.display='none';
     e.target.style.display='none';
     document.getElementById('oktx').textContent=nm+', ждём вас '+selD.dataset.label+' в '+selT.textContent+'. Мы позвоним, чтобы подтвердить запись.';
