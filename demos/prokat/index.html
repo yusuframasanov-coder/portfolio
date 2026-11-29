@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hzRT/d3y8x1FYFGM2RzhSduBw/KZkl1tuPl5H8cINRA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+2iHHM4MGXwGsJZzQ+3GirNMRLkACzM+TF5diZ/Sou8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Прокат «Перевал»</title>
 <meta name="description" content="Прокат автомобилей от 2 000 ₽ в сутки. Подача в аэропорт и по городу, без скрытых доплат.">
 <meta name="robots" content="noindex">
@@ -89,17 +89,23 @@ section{padding:112px 0}
 .sec-h p{color:var(--t2);max-width:26rem}
 
 .fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;transition:border-color .15s var(--ease),background-color .15s var(--ease);cursor:pointer;text-align:left;color:inherit;font:inherit}
+.car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
 .car:hover{border-color:rgba(238,240,245,.18)}
-.car[aria-pressed=true]{border-color:var(--accent);background:#151924}
+.car.on{border-color:var(--accent);background:#151924}
 .car .top{display:flex;justify-content:space-between;align-items:center}
 .car .cls{font-size:13px;color:var(--t3)}
-.car img.ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:16px 0 12px;background:var(--raised)}
+.ph-btn{position:relative;display:block;width:100%;margin:16px 0 12px;padding:0;border:0;border-radius:10px;background:var(--raised);cursor:zoom-in;overflow:hidden}
+.ph-btn img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;transition:transform .3s var(--ease)}
+.ph-btn:hover img{transform:scale(1.03)}
+.ph-btn .cnt{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:6px;background:rgba(7,8,13,.72);color:var(--t1);font-size:12px}
+.pick{display:flex;flex-direction:column;flex:1;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick .go{margin-top:12px;font-size:13px;color:var(--t2)}
+.car.on .pick .go{color:var(--accent)}
 .credits{margin-top:8px;font-size:12px}
 .credits a{color:var(--t2)}
-.car h3{font-size:18px;font-weight:500}
-.car .spec{font-size:13px;color:var(--t3);margin-top:4px}
-.car .pr{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.car .nm{display:block;font-size:18px;font-weight:500}
+.car .spec{display:block;font-size:13px;color:var(--t3);margin-top:4px}
+.car .pr{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
 .car .pr b{font:500 20px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 .car .pr span{color:var(--t3);font-size:13px}
 
@@ -155,6 +161,24 @@ dialog#policy::backdrop{background:rgba(0,0,0,.5)}
 dialog#policy h2{font-size:20px;line-height:1.3;margin-bottom:12px;font-weight:500}
 dialog#policy ol{padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--t2)}
 dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
+dialog#album{margin:auto;width:min(960px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);color:var(--t1);font:inherit}
+dialog#album::backdrop{background:rgba(0,0,0,.8)}
+.al-h{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 20px}
+.al-h h2{font-size:18px;font-weight:500}
+.al-h .mono{color:var(--t3);font:400 13px "JetBrains Mono",monospace;margin-right:auto}
+.al-x,.al-nav{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--t1);cursor:pointer}
+.al-x:hover,.al-nav:hover{border-color:rgba(238,240,245,.24)}
+.al-stage{position:relative;background:var(--deep);touch-action:pan-y}
+.al-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.al-nav{position:absolute;top:50%;margin-top:-22px;background:rgba(17,20,28,.86)}
+.al-prev{left:12px}.al-next{right:12px}
+.al-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 20px 0;font-size:13px;color:var(--t2)}
+.al-cap span:last-child{color:var(--t3)}
+.al-th{display:flex;gap:8px;padding:12px 20px 20px;overflow-x:auto}
+.al-th button{flex:none;width:96px;padding:0;border:2px solid transparent;border-radius:8px;background:var(--deep);cursor:pointer;overflow:hidden}
+.al-th button[aria-current=true]{border-color:var(--accent)}
+.al-th img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+@media (max-width:640px){.al-nav{width:40px;height:40px;margin-top:-20px}.al-prev{left:8px}.al-next{right:8px}.al-th button{width:72px}}
 #policy-x{margin-top:20px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--t1);font:inherit;cursor:pointer}
 [aria-invalid=true]{border-color:#b4321f!important}
 </style>
@@ -278,10 +302,20 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
       <div><b>Адрес</b>ул. Примерная, 5</div>
     </div>
     <p class="demo">Демо-проект для портфолио. Компания и контакты вымышлены, бронь никуда не отправляется.</p>
-    <p class="credits">Фото автомобилей: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg" rel="noopener" target="_blank">Kia Rio</a> — RL GNZLZ from Chile (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg" rel="noopener" target="_blank">Hyundai Solaris</a> — RG72 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg" rel="noopener" target="_blank">Toyota Camry</a> — Alexander-93 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg" rel="noopener" target="_blank">Toyota RAV4</a> — Alexander Migl (CC BY-SA 4.0). Кадрированы, номера размыты.</p>
+    <p class="credits">Фото автомобилей: Wikimedia Commons. Kia Rio: <a href="https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg" rel="noopener" target="_blank">спереди</a> — RL GNZLZ from Chile (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:2021_Kia_Rio_S_(facelift),_rear_3.12.23.jpg" rel="noopener" target="_blank">сзади</a> — Kevauto (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2017_Kia_Rio_Interior.jpg" rel="noopener" target="_blank">салон</a> — Vauxford (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2018_Kia_Rio_LX_-_Interior_1.jpg" rel="noopener" target="_blank">передние сиденья</a> — Areaseven (CC BY-SA 4.0); Hyundai Solaris: <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg" rel="noopener" target="_blank">спереди</a> — RG72 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2018_Hyundai_Accent_1.6L_front_7.28.18.jpg" rel="noopener" target="_blank">спереди, другой ракурс</a> — Kevauto (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2021_Hyundai_Accent_SE_in_Olympus_Silver,_rear_left,_08-30-2026.jpg" rel="noopener" target="_blank">сзади</a> — Cutlass (CC0), <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Accent_1.6_HC_Forge_Gray_(4).jpg" rel="noopener" target="_blank">сзади, другой ракурс</a> — Damian B Oh (CC BY-SA 4.0); Toyota Camry: <a href="https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg" rel="noopener" target="_blank">спереди</a> — Alexander-93 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_GR_Sport_white_front.jpg" rel="noopener" target="_blank">спереди, крупно</a> — Throwawayacc222 (CC0), <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_GR_Sport_white_rear.jpg" rel="noopener" target="_blank">сзади</a> — Throwawayacc222 (CC0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_CAMRY_WS_(DAA-AXVH70-AEXSB)_interior.jpg" rel="noopener" target="_blank">салон</a> — Tokumeigakarinoaoshima (CC BY-SA 4.0); Toyota RAV4: <a href="https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg" rel="noopener" target="_blank">спереди</a> — Alexander Migl (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD,_front_12.31.19.jpg" rel="noopener" target="_blank">анфас</a> — Kevauto (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD_rear_3.22.19.jpg" rel="noopener" target="_blank">сзади</a> — Kevauto (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_RAV4_4x2_XLE_2019_Interior.jpg" rel="noopener" target="_blank">салон</a> — Captainmorlypogi1959 (CC BY-SA 4.0). Кадрированы, номера размыты, на карточках вырезан фон. Фото модели: цвет и комплектация машины могут отличаться.</p>
   </div>
 </footer>
 
+<dialog id="album" aria-labelledby="al-t">
+  <div class="al-h"><h2 id="al-t">Фото</h2><span class="mono" id="al-n" aria-live="polite"></span><button type="button" class="al-x" id="al-x" aria-label="Закрыть альбом"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="al-stage" id="al-stage">
+    <img id="al-img" alt="" width="800" height="500">
+    <button type="button" class="al-nav al-prev" id="al-prev" aria-label="Предыдущее фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="al-nav al-next" id="al-next" aria-label="Следующее фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <p class="al-cap"><span id="al-v"></span><span id="al-a"></span></p>
+  <div class="al-th" id="al-th"></div>
+</dialog>
 <dialog id="policy" aria-labelledby="policy-h">
   <h2 id="policy-h">Политика обработки персональных данных</h2>
   <ol>
@@ -315,13 +349,19 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
     {id:'cam',name:'Toyota Camry',cls:'Бизнес',spec:'2.5, автомат, 5 мест',p:[5500,5000,4500],img:'img/cam.webp',plate:'Е 777 РТ'},
     {id:'rav',name:'Toyota RAV4',cls:'Кроссовер',spec:'2.0, полный привод',p:[6000,5500,4900],img:'img/rav.webp',plate:'К 031 СН'}
   ];
+  const ALBUM={"rio": [["img/rio_1.webp", "Спереди", "RL GNZLZ from Chile", "CC BY-SA 2.0"], ["img/rio_2.webp", "Сзади", "Kevauto", "CC BY-SA 4.0"], ["img/rio_3.webp", "Салон", "Vauxford", "CC BY-SA 4.0"], ["img/rio_4.webp", "Передние сиденья", "Areaseven", "CC BY-SA 4.0"]], "sol": [["img/sol_1.webp", "Спереди", "RG72", "CC BY-SA 4.0"], ["img/sol_2.webp", "Спереди, другой ракурс", "Kevauto", "CC BY-SA 4.0"], ["img/sol_3.webp", "Сзади", "Cutlass", "CC0"], ["img/sol_4.webp", "Сзади, другой ракурс", "Damian B Oh", "CC BY-SA 4.0"]], "cam": [["img/cam_1.webp", "Спереди", "Alexander-93", "CC BY-SA 4.0"], ["img/cam_2.webp", "Спереди, крупно", "Throwawayacc222", "CC0"], ["img/cam_3.webp", "Сзади", "Throwawayacc222", "CC0"], ["img/cam_4.webp", "Салон", "Tokumeigakarinoaoshima", "CC BY-SA 4.0"]], "rav": [["img/rav_1.webp", "Спереди", "Alexander Migl", "CC BY-SA 4.0"], ["img/rav_2.webp", "Анфас", "Kevauto", "CC BY-SA 4.0"], ["img/rav_3.webp", "Сзади", "Kevauto", "CC BY-SA 4.0"], ["img/rav_4.webp", "Салон", "Captainmorlypogi1959", "CC BY-SA 4.0"]]};
   const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
   const sel=document.getElementById('car'), fleet=document.getElementById('fleet'), ptbl=document.getElementById('ptbl');
   cars.forEach(c=>{
     sel.add(new Option(c.name+' — от '+fmt(c.p[2])+'/сут',c.id));
-    const b=document.createElement('button'); b.type='button'; b.className='car'; b.dataset.id=c.id; b.setAttribute('aria-pressed','false');
-    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div><img class="ph" src="'+c.img+'" alt="" width="640" height="360" loading="lazy"><h3>'+c.name+'</h3><div class="spec">'+c.spec+'</div><div class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></div>';
-    b.onclick=()=>{sel.value=c.id; calc(); document.getElementById('bron').scrollIntoView({behavior:'smooth',block:'center'});};
+    const al=ALBUM[c.id]||[];
+    const b=document.createElement('article'); b.className='car'; b.dataset.id=c.id;
+    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div>'
+      +'<button type="button" class="ph-btn" aria-label="Фотоальбом '+c.name+': '+al.length+' фото"><img src="'+c.img+'" alt="" width="640" height="360" loading="lazy">'
+      +'<span class="cnt" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>'+al.length+' фото</span></button>'
+      +'<button type="button" class="pick" aria-pressed="false"><span class="nm">'+c.name+'</span><span class="spec">'+c.spec+'</span><span class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></span><span class="go">Выбрать для брони</span></button>';
+    b.querySelector('.ph-btn').onclick=e=>openAlbum(c,e.currentTarget);
+    b.querySelector('.pick').onclick=()=>{sel.value=c.id; calc(); document.getElementById('bron').scrollIntoView({behavior:'smooth',block:'center'});};
     fleet.appendChild(b);
     ptbl.insertAdjacentHTML('beforeend','<tr><td>'+c.name+'</td><td>'+c.p[0].toLocaleString('ru-RU')+'</td><td>'+c.p[1].toLocaleString('ru-RU')+'</td><td>'+c.p[2].toLocaleString('ru-RU')+'</td></tr>');
   });
@@ -341,8 +381,37 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
     document.querySelectorAll('.opts input').forEach(o=>{ if(o.checked){const p=+o.dataset.p; rows.push([o.parentNode.childNodes[1].textContent.trim(), o.dataset.once?p:p*days]);}});
     document.getElementById('bill').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><span class="mono">'+fmt(r[1])+'</span></div>').join('');
     tween(rows.reduce((s,r)=>s+r[1],0));
-    fleet.querySelectorAll('.car').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===c.id));
+    fleet.querySelectorAll('.car').forEach(b=>{const on=b.dataset.id===c.id; b.classList.toggle('on',on); b.querySelector('.pick').setAttribute('aria-pressed',on);});
   }
+  // Фотоальбом: стрелки на экране, клавиши ←/→, Esc, свайп на телефоне, миниатюры
+  const dlg=document.getElementById('album'), aImg=document.getElementById('al-img'), aTh=document.getElementById('al-th');
+  let cur=null, idx=0;
+  function show(i){
+    const al=ALBUM[cur.id]; idx=(i+al.length)%al.length; const p=al[idx];
+    aImg.src=p[0]; aImg.alt=cur.name+' — '+p[1].toLowerCase();
+    document.getElementById('al-v').textContent=p[1];
+    document.getElementById('al-a').textContent='Фото: '+p[2]+', '+p[3];
+    document.getElementById('al-n').textContent=(idx+1)+' / '+al.length;
+    aTh.querySelectorAll('button').forEach((t,k)=>t.setAttribute('aria-current',k===idx));
+  }
+  function openAlbum(c){
+    cur=c; document.getElementById('al-t').textContent=c.name;
+    aTh.innerHTML=ALBUM[c.id].map((p,k)=>'<button type="button" aria-label="Фото '+(k+1)+': '+p[1]+'"><img src="'+p[0]+'" alt="" width="96" height="60"></button>').join('');
+    aTh.querySelectorAll('button').forEach((t,k)=>t.onclick=()=>show(k));
+    show(0); dlg.showModal();
+  }
+  document.getElementById('al-prev').onclick=()=>show(idx-1);
+  document.getElementById('al-next').onclick=()=>show(idx+1);
+  document.getElementById('al-x').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);}
+  });
+  let sx=null;
+  const stage=document.getElementById('al-stage');
+  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',e=>{if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>40)show(idx+(dx<0?1:-1));});
   function pl(n){const a=n%10,b=n%100;return a===1&&b!==11?'сутки':'суток';}
   function tween(to){
     const el=document.getElementById('tot'), from=shown, st=performance.now();
