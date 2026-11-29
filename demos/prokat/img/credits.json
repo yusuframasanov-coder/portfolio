@@ -1,138 +1,26 @@
 {
- "rio": [
-  {
-   "n": 1,
-   "view": "Спереди",
-   "file": "Kia Rio4 1.4 EX sedan 2018.jpg",
-   "author": "RL GNZLZ from Chile",
-   "license": "CC BY-SA 2.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg"
-  },
-  {
-   "n": 2,
-   "view": "Сзади",
-   "file": "2021 Kia Rio S (facelift), rear 3.12.23.jpg",
-   "author": "Kevauto",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2021_Kia_Rio_S_(facelift),_rear_3.12.23.jpg"
-  },
-  {
-   "n": 3,
-   "view": "Салон",
-   "file": "2017 Kia Rio Interior.jpg",
-   "author": "Vauxford",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2017_Kia_Rio_Interior.jpg"
-  },
-  {
-   "n": 4,
-   "view": "Передние сиденья",
-   "file": "2018 Kia Rio LX - Interior 1.jpg",
-   "author": "Areaseven",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2018_Kia_Rio_LX_-_Interior_1.jpg"
-  }
- ],
- "sol": [
-  {
-   "n": 1,
-   "view": "Спереди",
-   "file": "Hyundai Solaris (HCR) en Tjumeno.jpg",
-   "author": "RG72",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg"
-  },
-  {
-   "n": 2,
-   "view": "Спереди, другой ракурс",
-   "file": "2018 Hyundai Accent 1.6L front 7.28.18.jpg",
-   "author": "Kevauto",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2018_Hyundai_Accent_1.6L_front_7.28.18.jpg"
-  },
-  {
-   "n": 3,
-   "view": "Сзади",
-   "file": "2021 Hyundai Accent SE in Olympus Silver, rear left, 08-30-2026.jpg",
-   "author": "Cutlass",
-   "license": "CC0",
-   "url": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Accent_SE_in_Olympus_Silver,_rear_left,_08-30-2026.jpg"
-  },
-  {
-   "n": 4,
-   "view": "Сзади, другой ракурс",
-   "file": "Hyundai Accent 1.6 HC Forge Gray (4).jpg",
-   "author": "Damian B Oh",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Accent_1.6_HC_Forge_Gray_(4).jpg"
-  }
- ],
- "cam": [
-  {
-   "n": 1,
-   "view": "Спереди",
-   "file": "Toyota Camry (XV70) IMG 9081.jpg",
-   "author": "Alexander-93",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg"
-  },
-  {
-   "n": 2,
-   "view": "Спереди, крупно",
-   "file": "2021 Toyota Camry GR Sport white front.jpg",
-   "author": "Throwawayacc222",
-   "license": "CC0",
-   "url": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_GR_Sport_white_front.jpg"
-  },
-  {
-   "n": 3,
-   "view": "Сзади",
-   "file": "2021 Toyota Camry GR Sport white rear.jpg",
-   "author": "Throwawayacc222",
-   "license": "CC0",
-   "url": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Camry_GR_Sport_white_rear.jpg"
-  },
-  {
-   "n": 4,
-   "view": "Салон",
-   "file": "Toyota CAMRY WS (DAA-AXVH70-AEXSB) interior.jpg",
-   "author": "Tokumeigakarinoaoshima",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Toyota_CAMRY_WS_(DAA-AXVH70-AEXSB)_interior.jpg"
-  }
- ],
- "rav": [
-  {
-   "n": 1,
-   "view": "Спереди",
-   "file": "Toyota RAV4 (XA50) IMG 1998.jpg",
-   "author": "Alexander Migl",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg"
-  },
-  {
-   "n": 2,
-   "view": "Анфас",
-   "file": "2019 Toyota RAV4 XLE AWD, front 12.31.19.jpg",
-   "author": "Kevauto",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD,_front_12.31.19.jpg"
-  },
-  {
-   "n": 3,
-   "view": "Сзади",
-   "file": "2019 Toyota RAV4 XLE AWD rear 3.22.19.jpg",
-   "author": "Kevauto",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:2019_Toyota_RAV4_XLE_AWD_rear_3.22.19.jpg"
-  },
-  {
-   "n": 4,
-   "view": "Салон",
-   "file": "Toyota RAV4 4x2 XLE 2019 Interior.jpg",
-   "author": "Captainmorlypogi1959",
-   "license": "CC BY-SA 4.0",
-   "url": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_4x2_XLE_2019_Interior.jpg"
-  }
- ]
+ "rio": {
+  "file": "Kia Rio4 1.4 EX sedan 2018.jpg",
+  "author": "RL GNZLZ from Chile",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg"
+ },
+ "sol": {
+  "file": "Hyundai Solaris (HCR) en Tjumeno.jpg",
+  "author": "RG72",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg"
+ },
+ "cam": {
+  "file": "Toyota Camry (XV70) IMG 9081.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg"
+ },
+ "rav": {
+  "file": "Toyota RAV4 (XA50) IMG 1998.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg"
+ }
 }
