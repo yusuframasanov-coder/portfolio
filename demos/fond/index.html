@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-38c3fzfdiISCAM/sd+c1yE4y6Qk/C5i/M1apV+2vRHY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Проект «Рядом»</title>
 <meta name="description" content="Собираем продуктовые наборы для пожилых и многодетных семей района. Расписание выдачи, отчёт за месяц, запись волонтёров.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Проект «Рядом»">
+<meta property="og:description" content="Собираем продуктовые наборы для пожилых и многодетных семей района. Расписание выдачи, отчёт за месяц, запись волонтёров.">
+<meta property="og:url" content="https://yusuframasanov-coder.github.io/portfolio/demos/fond/">
+<meta property="og:image" content="https://yusuframasanov-coder.github.io/portfolio/og/fond.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
@@ -137,6 +147,13 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px;color:var(
   .sched-row{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+dialog#policy{margin:auto;max-height:calc(100% - 32px);overflow:auto;max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);color:var(--t1);font:inherit}
+dialog#policy::backdrop{background:rgba(0,0,0,.5)}
+dialog#policy h2{font-size:20px;line-height:1.3;margin-bottom:12px;font-weight:500}
+dialog#policy ol{padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--t2)}
+dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
+#policy-x{margin-top:20px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--t1);font:inherit;cursor:pointer}
+[aria-invalid=true]{border-color:#b4321f!important}
 </style>
 </head>
 <body>
@@ -168,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px;color:var(
   </div>
 
   <div class="report" id="otchet" aria-label="Отчёт за ноябрь">
-    <div class="hd"><b>Ноябрь 2026</b><span>обновлено сегодня</span></div>
+    <div class="hd"><b id="mon">Ноябрь 2026</b><span>обновлено сегодня</span></div>
     <div class="big"><b id="cnt">0</b><span>наборов собрано из 400</span></div>
     <div class="bar"><i id="bar"></i></div>
     <div class="bar-meta"><span>78 % плана</span><span>осталось 88 наборов</span></div>
@@ -215,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px;color:var(
         </div>
         <label class="lbl" for="nm">Имя</label><input type="text" id="nm" autocomplete="given-name">
         <label class="lbl" for="ph">Телефон</label><input type="tel" id="ph" autocomplete="tel" placeholder="+7 900 000-00-00">
-        <label class="consent"><input type="checkbox" id="cs"><span>Согласен на обработку персональных данных по <a href="#" onclick="return false">политике конфиденциальности</a></span></label>
+        <label class="consent"><input type="checkbox" id="cs"><span>Согласен на обработку персональных данных по <a href="#policy">политике конфиденциальности</a></span></label>
         <p class="err" id="er"></p>
         <button class="btn btn-p" type="submit" style="width:100%">Отправить заявку</button>
       </form>
@@ -251,8 +268,35 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px;color:var(
   </div>
 </footer>
 
+<dialog id="policy" aria-labelledby="policy-h">
+  <h2 id="policy-h">Политика обработки персональных данных</h2>
+  <ol>
+    <li>Оператор — добровольческий проект «Рядом».</li>
+    <li>Какие данные: имя и телефон, которые вы указали в форме.</li>
+    <li>Зачем: координатор позвонит и договорится о помощи. Для рассылок и рекламы не используем.</li>
+    <li>Храним не дольше 6 месяцев после последнего обращения, на серверах в России. Третьим лицам не передаём.</li>
+    <li>Вы можете узнать, какие данные у нас есть, исправить их, удалить или отозвать согласие — письмом на hello@ryadom.example.</li>
+  </ol>
+  <p>Образец для демо-проекта по 152-ФЗ. Форма на этом сайте никуда не отправляет данные.</p>
+  <button type="button" id="policy-x">Закрыть</button>
+</dialog>
 <script>
 (function(){
+  const okPhone=v=>{const d=v.replace(/\D/g,'');return d.length===10||(d.length===11&&/^[78]/.test(d));};
+  const okName=v=>/^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё '-]{1,39}$/.test(v.trim());
+  function contactsError(){
+    const nm=document.getElementById('nm'), ph=document.getElementById('ph');
+    nm.setAttribute('aria-invalid',!okName(nm.value)); ph.setAttribute('aria-invalid',!okPhone(ph.value));
+    if(!okName(nm.value))return 'Напишите имя буквами';
+    if(!okPhone(ph.value))return 'Проверьте телефон: 10–11 цифр, например +7 900 000-00-00';
+    if(!document.getElementById('cs').checked)return 'Отметьте согласие на обработку данных';
+    return '';
+  }
+  const pol=document.getElementById('policy');
+  document.querySelectorAll('a[href="#policy"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pol.showModal();}));
+  document.getElementById('policy-x').addEventListener('click',()=>pol.close());
+  const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'], now=new Date();
+  document.getElementById('mon').textContent=MON[now.getMonth()]+' '+now.getFullYear();
   // расписание: ближайшие субботы и воскресенья
   const s=document.getElementById('sched'), mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const plan=[{wd:6,t:'11:00–14:00',h:'Выдача многодетным семьям',p:'Пункт выдачи, по списку',tag:'Открыто'},{wd:0,t:'10:00–15:00',h:'Доставка пожилым на дом',p:'Волонтёры развозят наборы по адресам',tag:'Нужны водители',v:1}];
@@ -269,9 +313,9 @@ footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px;color:var(
   document.getElementById('f').addEventListener('submit',e=>{
     e.preventDefault();
     const roles=[...document.querySelectorAll('.role input:checked')].map(x=>x.value);
-    const nm=document.getElementById('nm').value.trim(), ph=document.getElementById('ph').value.replace(/\D/g,''), er=document.getElementById('er');
+    const nm=document.getElementById('nm').value.trim(), er=document.getElementById('er');
     if(!roles.length){er.textContent='Выберите хотя бы одно направление';er.style.display='block';return;}
-    if(!nm||ph.length<10||!document.getElementById('cs').checked){er.textContent='Заполните имя, телефон и отметьте согласие';er.style.display='block';return;}
+    const ce=contactsError(); if(ce){er.textContent=ce;er.style.display='block';return;}
     e.target.style.display='none';
     document.getElementById('oktx').textContent=nm+', координатор позвонит вам в течение дня. Направления: '+roles.join(', ').toLowerCase()+'.';
     document.getElementById('ok').style.display='block';
