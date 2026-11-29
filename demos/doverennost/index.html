@@ -21,7 +21,7 @@
 <style>
 :root{
   --bg:#f5f7fa; --card:#fff; --raised:#eceff4; --line:rgba(17,24,39,.09);
-  --t1:#111827; --t2:#4b5565; --t3:#6b7487;
+  --t1:#111827; --t2:#4b5565; --t3:#677082;
   --accent:#2f5bd3; --accent-h:#2449b0; --fill:#fff4d6;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -77,7 +77,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
 .page ol{margin:0 0 12px 3.2em}
 .page li{margin-bottom:4px}
 .v{background:var(--fill);border-radius:3px;padding:0 3px;transition:background-color .4s var(--ease)}
-.v.empty{background:none;color:#9aa1ad;border-bottom:1px dotted #9aa1ad;border-radius:0;padding:0}
+.v.empty{background:none;color:#70757e;border-bottom:1px dotted #70757e;border-radius:0;padding:0}
 .v.flash{background:#ffe08a}
 .sig{display:grid;grid-template-columns:1fr 160px;gap:24px;margin-top:40px;align-items:end}
 .sig div{border-top:1px solid #1b1b1b;padding-top:4px;font-size:12px;color:#555;text-align:center}
@@ -126,7 +126,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
   <div class="priv"><svg class="i"><use href="#i-lock"/></svg><span>Данные не покидают ваш браузер</span></div>
 </header>
 
-<div class="app">
+<main class="app">
   <form class="form" id="f" autocomplete="off">
     <div class="intro">
       <h1>Доверенность на получение документов и почты</h1>
@@ -180,7 +180,7 @@ legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-ra
     </article>
     <p class="demo">Демо-проект для портфолио. Сервис вымышлен; перед использованием документ стоит показать юристу.</p>
   </div>
-</div>
+</main>
 <div class="toast" id="toast" role="status"></div>
 
 <script>

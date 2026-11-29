@@ -21,7 +21,7 @@
 <style>
 :root{
   --bg:#f7f4ee; --card:#fdfbf7; --raised:#efe9df; --line:rgba(31,27,22,.09);
-  --t1:#1f1b16; --t2:#5e554a; --t3:#7b7266;
+  --t1:#1f1b16; --t2:#5e554a; --t3:#766d61;
   --accent:#23407a; --accent-h:#1b3263; --note:#a3401f;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -63,12 +63,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rg
 /* документ — главный «момент» */
 .doc-stage{position:relative;padding:24px 184px 24px 0}
 .doc{background:#fffdf8;border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 48px -16px rgba(60,45,25,.18);padding:40px 40px 48px;transform:rotate(-1.2deg);font-family:Newsreader,serif;color:#2b261f}
-.doc h3{font-weight:500;font-size:17px;text-align:center}
+.doc .doc-title{font-weight:500;font-size:17px;line-height:1.55;text-align:center;margin-bottom:0}
 .doc .meta{display:flex;justify-content:space-between;font:400 12px Inter;color:var(--t3);margin:12px 0 20px}
 .doc p{font-size:14px;line-height:1.6;margin-bottom:10px}
 .doc .ln{height:7px;border-radius:4px;background:#ebe4d7;margin:9px 0}
 .doc .hl{background:linear-gradient(transparent 58%,rgba(163,64,31,.16) 58%);}
-.doc .strike{text-decoration:line-through;text-decoration-color:var(--note);color:#8d8578}
+.doc .strike{text-decoration:line-through;text-decoration-color:var(--note);color:#7a7368}
 .doc .ins{color:var(--accent)}
 .margin-note{position:absolute;right:0;width:172px;font:400 13px/1.4 Inter;color:var(--note);padding-left:12px;border-left:1.5px solid var(--note)}
 .margin-note b{font-weight:600;display:block;margin-bottom:2px}
@@ -232,7 +232,7 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
 
   <div class="doc-stage" aria-label="Пример проверенного договора с пометками юриста">
     <div class="doc">
-      <h3>Договор поставки № 14/11</h3>
+      <p class="doc-title">Договор поставки № 14/11</p>
       <div class="meta"><span>г. Москва</span><span>13 ноября 2026 г.</span></div>
       <p>1.1. Поставщик обязуется передать, а Покупатель — принять и оплатить товар согласно спецификации.</p>
       <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div>
