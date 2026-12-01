@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+  <title>Пульт текстов</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <div class="app">
+    <main class="stage">
+      <iframe id="site" title="Сайт для проверки текстов"></iframe>
+    </main>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="grip" aria-hidden="true"></div>
+      <div class="empty" id="p-empty">
+        <p><b>Нажми на подсвеченную надпись</b> на сайте или на «По порядку» внизу.</p>
+        <p>Жёлтый номер — ещё не проверено, чёрный — выбор сделан.</p>
+      </div>
+      <div class="p-content" id="p-content" hidden>
+      <header class="p-head">
+        <span class="num" id="p-num"></span>
+        <span class="where" id="p-where"></span>
+        <button class="icon-btn" id="p-close" type="button" aria-label="Закрыть карточку">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="p-body">
+        <p class="cap">Сейчас</p>
+        <p class="now" id="p-now"></p>
+        <p class="cap">Зачем это посетителю</p>
+        <p class="why" id="p-why"></p>
+        <p class="cap">Твой выбор</p>
+        <div class="opts" id="p-opts" role="radiogroup" aria-label="Варианты текста"></div>
+        <textarea id="p-own" rows="2" placeholder="Свой текст или просьба: «короче», «без цены»…" hidden></textarea>
+      </div>
+      <footer class="p-foot">
+        <button class="pill ghost" id="p-prev" type="button">← Назад</button>
+        <button class="pill" id="p-next" type="button">Дальше →</button>
+      </footer>
+      </div>
+    </aside>
+
+    <nav class="bar" aria-label="Ход проверки">
+      <div class="track" aria-hidden="true"><i id="bar-fill"></i></div>
+      <span class="count" id="bar-count">0 из 0</span>
+      <button class="pill ghost sm" id="bar-start" type="button">По порядку</button>
+      <button class="pill accent sm" id="bar-done" type="button">Готово</button>
+    </nav>
+  </div>
+
+  <div class="sheet-bg" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+    <div class="modal">
+      <h1 id="intro-h">Пульт текстов</h1>
+      <p class="sub" id="intro-site"></p>
+      <ol class="steps">
+        <li>Подсвеченные надписи пронумерованы — нажми на любую.</li>
+        <li>Выбери: оставить, вариант получше, убрать или свой. Сайт сразу покажет выбор.</li>
+        <li>В конце нажми «Готово» — получишь список утверждённых текстов.</li>
+      </ol>
+      <p class="note">Выбор сохраняется на этом устройстве, можно закрыть и вернуться.</p>
+      <button class="pill wide" id="intro-go" type="button">Начать</button>
+    </div>
+  </div>
+
+  <div class="sheet-bg" id="result" role="dialog" aria-modal="true" aria-labelledby="res-h" hidden>
+    <div class="modal">
+      <h2 id="res-h">Итоговый список</h2>
+      <p class="sub" id="res-sub"></p>
+      <pre id="res-text"></pre>
+      <div class="row">
+        <button class="pill" id="res-copy" type="button">Скопировать</button>
+        <button class="pill ghost" id="res-save" type="button">Скачать .txt</button>
+        <button class="pill ghost" id="res-close" type="button">Закрыть</button>
+      </div>
+      <button class="link" id="res-reset" type="button">Начать заново</button>
+    </div>
+  </div>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+  <script src="review.js"></script>
+</body>
+</html>
