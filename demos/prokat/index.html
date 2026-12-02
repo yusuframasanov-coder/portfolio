@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hzRT/d3y8x1FYFGM2RzhSduBw/KZkl1tuPl5H8cINRA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WuaPp1+Gj4wluNc0Lyck+nKrpuWF23zOUZzr4jnzn2s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Прокат «Перевал»</title>
 <meta name="description" content="Прокат автомобилей от 2 000 ₽ в сутки. Подача в аэропорт и по городу, без скрытых доплат.">
 <meta name="robots" content="noindex">
@@ -94,7 +94,8 @@ section{padding:112px 0}
 .car[aria-pressed=true]{border-color:var(--accent);background:#151924}
 .car .top{display:flex;justify-content:space-between;align-items:center}
 .car .cls{font-size:13px;color:var(--t3)}
-.car img.ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;margin:16px 0 12px;background:var(--raised)}
+.car img.ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;margin:16px 0 8px;background:var(--raised)}
+.car .ph-cap{display:block;margin-bottom:8px;font-size:12px;color:var(--t2)}
 .credits{margin-top:8px;font-size:12px}
 .credits a{color:var(--t2)}
 .car h3{font-size:18px;font-weight:500}
@@ -278,7 +279,7 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
       <div><b>Адрес</b>ул. Примерная, 5</div>
     </div>
     <p class="demo">Демо-проект для портфолио. Компания и контакты вымышлены, бронь никуда не отправляется.</p>
-    <p class="credits">Фото автомобилей: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Kia_Rio4_1.4_EX_sedan_2018.jpg" rel="noopener" target="_blank">Kia Rio</a> — RL GNZLZ from Chile (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HCR)_en_Tjumeno.jpg" rel="noopener" target="_blank">Hyundai Solaris</a> — RG72 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_Camry_(XV70)_IMG_9081.jpg" rel="noopener" target="_blank">Toyota Camry</a> — Alexander-93 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_IMG_1998.jpg" rel="noopener" target="_blank">Toyota RAV4</a> — Alexander Migl (CC BY-SA 4.0). Кадрированы, номера размыты, фон вырезан.</p>
+    <p class="credits">Изображения автомобилей созданы ИИ (Figma) и показывают модель, а не конкретную машину проката: цвет и комплектация могут отличаться.</p>
   </div>
 </footer>
 
@@ -320,7 +321,7 @@ dialog#policy p{font-size:13px;color:var(--t3);margin-top:16px}
   cars.forEach(c=>{
     sel.add(new Option(c.name+' — от '+fmt(c.p[2])+'/сут',c.id));
     const b=document.createElement('button'); b.type='button'; b.className='car'; b.dataset.id=c.id; b.setAttribute('aria-pressed','false');
-    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div><img class="ph" src="'+c.img+'" alt="" width="640" height="360" loading="lazy"><h3>'+c.name+'</h3><div class="spec">'+c.spec+'</div><div class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></div>';
+    b.innerHTML='<div class="top"><span class="cls">'+c.cls+'</span><span class="plate">'+c.plate+'<i>05</i></span></div><img class="ph" src="'+c.img+'" alt="" width="640" height="360" loading="lazy"><span class="ph-cap">Изображение модели</span><h3>'+c.name+'</h3><div class="spec">'+c.spec+'</div><div class="pr"><span>от</span><b>'+fmt(c.p[2])+'</b></div>';
     b.onclick=()=>{sel.value=c.id; calc(); document.getElementById('bron').scrollIntoView({behavior:'smooth',block:'center'});};
     fleet.appendChild(b);
     ptbl.insertAdjacentHTML('beforeend','<tr><td>'+c.name+'</td><td>'+c.p[0].toLocaleString('ru-RU')+'</td><td>'+c.p[1].toLocaleString('ru-RU')+'</td><td>'+c.p[2].toLocaleString('ru-RU')+'</td></tr>');
