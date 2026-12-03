@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q32FxagvYRdwMF3eWnQYr8QIXJ+7V7nw4PAv8Br3Qmg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q32FxagvYRdwMF3eWnQYr8QIXJ+7V7nw4PAv8Br3Qmg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Сайты, которые продают и считают — портфолио</title>
 <meta name="description" content="Лендинги с записью и заявками, калькуляторы цены, генераторы документов. Пять рабочих демо-проектов.">
 <link rel="canonical" href="https://yusuframasanov-coder.github.io/portfolio/">
@@ -68,6 +68,7 @@ h1 .ln:nth-child(2){animation-delay:.08s}h1 .ln:nth-child(3){animation-delay:.16
 .frame p{margin-top:12px;color:var(--ft2);max-width:30rem}
 .frame .btn{display:inline-block;margin-top:24px;background:var(--fbtn);color:var(--fbtnt);text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:500;transition:transform .2s var(--ease)}
 .frame .btn:active{transform:scale(.97)}
+.frame .btn.to-case{margin-left:8px;background:transparent;color:var(--fink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fink) 30%,transparent)}
 .frame .btn:focus-visible{outline-color:var(--fink)}
 .shot{border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -24px rgba(0,0,0,.35);transition:transform 1.1s var(--ease),opacity 1.1s var(--ease)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top}
@@ -133,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
         <div><div class="meta"><span>01</span><span>Премиум-лендинг · 2026</span></div>
           <h3>Загородные дома «Основа»</h3>
           <p>Прокручиваете страницу — дом строится на глазах: участок, фундамент, каркас, крыльцо. Проекты с ценами и расчёт по площади.</p>
-          <a class="btn" href="demos/doma/">Открыть сайт</a></div>
+          <a class="btn" href="demos/doma/">Открыть сайт</a><a class="btn to-case" href="work/doma/">Как сделано</a></div>
         <div class="shot"><img src="og/doma.jpg" alt="Первый экран сайта «Основа»: участок под стройку и заголовок" width="1200" height="630" loading="lazy"></div>
       </article>
       <article class="frame f-yurist" id="w-yurist">

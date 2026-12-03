@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3DFPeQS3VE5Z9CNaG+6RStNDGwV6jwStLOvr1bqDEHc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Как сделан сайт «Основа» — загородные дома</title>
+<meta name="description" content="Разбор демо-проекта: лендинг строительной компании, на котором дом строится при прокрутке. Задача, решение, что получает бизнес.">
+<link rel="canonical" href="https://yusuframasanov-coder.github.io/portfolio/work/doma/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как сделан сайт «Основа» — загородные дома">
+<meta property="og:description" content="Дом строится при прокрутке: этапы с ценой и сроком, проекты, расчёт по площади.">
+<meta property="og:url" content="https://yusuframasanov-coder.github.io/portfolio/work/doma/">
+<meta property="og:image" content="https://yusuframasanov-coder.github.io/portfolio/og/doma.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Кейс «Основы». Стиль главной; блок А и видео — в цветах самой работы */
+:root{--bg:#f4f3ef;--card:#fbfaf7;--ink:#141413;--t2:#55534d;--line:rgba(20,20,19,.14);--acc:#ff5a1f;--acc-t:#b93a0c;--ease:cubic-bezier(.22,1,.36,1);--pad:max(5vw,16px);
+  --fbg:#e9e2d4;--fink:#1d1f1a;--ft2:#4f554b;--fbtn:#2c4a3b}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f2f1ed;--t2:#b3b1aa;--line:rgba(255,255,255,.15);--acc-t:#ff8a5c}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc-t);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font-size:14px;font-weight:500;color:var(--acc-t)}
+h2{font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.025em;margin-top:12px;max-width:20ch}
+h3{font-weight:500;font-size:18px;line-height:1.35}
+p{max-width:40rem}
+
+/* Шапка */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px;font-size:15px}
+.top a{text-decoration:none;color:var(--t2);transition:color .2s var(--ease)}
+.top a:hover{color:var(--ink)}
+
+/* А. Экран работы — в её цветах */
+.case{background:var(--fbg);color:var(--fink);border-radius:24px;padding:clamp(24px,4vw,56px);margin-top:8px}
+.case .meta{display:flex;gap:12px;font-size:14px;color:var(--ft2)}
+h1{font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.045em;margin-top:16px;max-width:14ch}
+.case .lead{margin-top:20px;font-size:18px;color:var(--ft2);max-width:36rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--fbtn);color:#fff;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fink);box-shadow:inset 0 0 0 1px rgba(29,31,26,.3)}
+.case .btn:focus-visible{outline-color:var(--fink)}
+.screen{margin-top:clamp(32px,4vw,56px);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 32px 64px -32px rgba(0,0,0,.4)}
+.screen img{display:block;width:100%;height:auto}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.case>*{animation:rise .9s var(--ease) both}
+.case>:nth-child(2){animation-delay:.06s}.case>:nth-child(3){animation-delay:.12s}.case>:nth-child(4){animation-delay:.18s}.case>:nth-child(5){animation-delay:.26s}
+
+/* Б. Факты */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--t2)}
+.facts dd{margin-top:4px;font-weight:500}
+
+/* В. Задача → решение → результат */
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);padding-top:clamp(56px,7vw,96px)}
+.part .txt>p+p{margin-top:16px}
+.part .txt>p{color:var(--t2);font-size:17px}
+.part .txt>p.big{color:var(--ink);font-size:clamp(20px,2vw,24px);line-height:1.4;letter-spacing:-.01em}
+.no{font-size:14px;font-weight:500;color:var(--acc-t)}
+.film{margin-top:40px;background:var(--fbg);border-radius:20px;padding:clamp(12px,2vw,24px)}
+.film .v{position:relative;border-radius:12px;overflow:hidden;background:#efe9de}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.play{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(20,20,19,.78);color:#fff;font:500 14px/1 Manrope,system-ui,sans-serif;padding:10px 16px;cursor:pointer;transition:background-color .2s var(--ease)}
+.play:hover{background:rgba(20,20,19,.92)}
+.play svg{width:14px;height:14px}
+.film figcaption{margin-top:12px;font-size:14px;color:var(--ft2)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px}
+.phones:focus-visible{outline:2px solid var(--acc-t);outline-offset:4px;border-radius:12px}
+.phones figure{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:8px}
+.phones img{display:block;width:100%;height:auto;border-radius:20px}
+.cap{margin-top:12px;font-size:14px;color:var(--t2)}
+.gets{list-style:none;display:grid;gap:0}
+.gets li{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px}
+.gets li:last-child{border-bottom:1px solid var(--line)}
+.gets span{font-size:14px;font-weight:500;color:var(--acc-t);padding-top:2px}
+.gets p{color:var(--t2)}
+.gets b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
+.note{margin-top:20px;font-size:14px;color:var(--t2)}
+
+/* Г. Под капотом */
+.under{padding-top:clamp(56px,7vw,96px)}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:32px}
+.tech div{background:var(--bg);padding:20px 24px}
+.tech p{margin-top:4px;font-size:15px;color:var(--t2)}
+
+/* Д. Другие работы */
+.more{padding-top:clamp(56px,7vw,96px);padding-bottom:64px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.strip a{text-decoration:none;display:block}
+.strip .in{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease)}
+.strip a:hover .in{transform:translateY(-6px)}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top}
+.strip .t{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px}
+.strip .t span{color:var(--t2)}
+.home{display:inline-flex;align-items:center;gap:10px;margin-top:32px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s var(--ease)}
+.home:active{transform:scale(.97)}
+.js .reveal:not(.seen){opacity:0;transform:translateY(24px)}
+.reveal{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+
+footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;color:var(--t2);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .part{grid-template-columns:1fr;gap:16px}
+  .tech{grid-template-columns:1fr 1fr}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding-left:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip a{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (max-width:600px){
+  .case{border-radius:20px}
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding-left:var(--pad);scrollbar-width:none}
+  .phones::-webkit-scrollbar{display:none}
+  .phones:focus-visible{outline:2px solid var(--acc-t);outline-offset:4px;border-radius:12px}
+.phones figure{flex:0 0 64%;scroll-snap-align:start}
+  .tech{grid-template-columns:1fr}
+  .play{right:8px;bottom:8px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="../../#works">← Все работы</a>
+  <a href="../../">Портфолио</a>
+</header>
+<main>
+  <div class="wrap">
+    <section class="case" aria-labelledby="h1">
+      <div class="meta"><span>01</span><span>Премиум-лендинг · 2026</span></div>
+      <h1 id="h1">Загородные дома «Основа»</h1>
+      <p class="lead">Сайт строительной компании, на котором дом собирается при прокрутке: от пустого участка до крыльца, с ценой и сроком каждого этапа.</p>
+      <div class="btns">
+        <a class="btn" href="../../demos/doma/">Открыть сайт <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#film">Смотреть, как строится</a>
+      </div>
+      <div class="screen"><img src="media/hero.webp" alt="Сайт «Основа» на большом экране: этап «Стены и кровля», готовый дом с ценой этапа" width="1600" height="900" fetchpriority="high"></div>
+    </section>
+
+    <dl class="facts">
+      <div><dt>Ниша</dt><dd>Загородные дома под ключ</dd></div>
+      <div><dt>Формат</dt><dd>Лендинг, одна страница</dd></div>
+      <div><dt>Главная фишка</dt><dd>Дом строится при прокрутке</dd></div>
+      <div><dt>Внутри</dt><dd>Проекты с ценами, расчёт, заявка</dd></div>
+    </dl>
+
+    <section class="part" aria-labelledby="h-task">
+      <div><p class="no">Задача</p><h2 id="h-task">Объяснить цену дома до первого звонка</h2></div>
+      <div class="txt">
+        <p class="big">Дом стоит от 4,9 до 7,8 млн ₽, и строителя выбирают долго. Человек боится, что цена из рекламы вырастет в смете, а стройка затянется.</p>
+        <p>Сайт должен заранее показать, из чего складывается цена и сколько идёт каждый этап, — и довести до заявки на смету.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="h-way">
+      <div><p class="no">Решение</p><h2 id="h-way">Прокрутка — это стройка</h2></div>
+      <div class="txt">
+        <p class="big">Пока посетитель листает первый экран, дом «Поле» проходит четыре этапа: фундамент, каркас, стены с кровлей, крыльцо. У каждого — цена и срок.</p>
+        <p>Дальше — три проекта с ценой под ключ, гостиная изнутри и расчёт. Кнопка «Рассчитать этот дом» сама подставляет площадь, примерная стоимость считается сразу.</p>
+        <p>Картинки домов созданы нейросетью. Этапы — правки одного и того же готового дома, поэтому на всех кадрах один дом с одного ракурса.</p>
+      </div>
+    </section>
+
+    <figure class="film reveal" id="film">
+      <div class="v">
+        <video id="vid" src="media/build.mp4" poster="media/build.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Запись прокрутки: участок, фундамент, каркас, стены и кровля, крыльцо, затем проекты"></video>
+        <button class="play" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Смотреть</span></button>
+      </div>
+      <figcaption>Запись прокрутки сайта на экране 1920 px, 9 секунд, без звука</figcaption>
+    </figure>
+
+    <div class="phones reveal" role="region" tabindex="0" aria-label="Сайт на телефоне">
+      <figure><img src="media/phone-1.webp" alt="Телефон: первый экран — участок и заголовок «Посмотрите на свой дом до первого гвоздя»" width="780" height="1688" loading="lazy"></figure>
+      <figure><img src="media/phone-2.webp" alt="Телефон: проекты и цены, дом «Опушка» от 4,9 млн ₽" width="780" height="1688" loading="lazy"></figure>
+      <figure><img src="media/phone-3.webp" alt="Телефон: форма расчёта — имя, телефон, площадь дома и согласие" width="780" height="1688" loading="lazy"></figure>
+    </div>
+    <p class="cap">На телефоне 390 px: первый экран, проекты, расчёт</p>
+
+    <section class="part" aria-labelledby="h-gets">
+      <div><p class="no">Что получает бизнес</p><h2 id="h-gets">Сайт, который отвечает за менеджера</h2></div>
+      <div class="txt">
+        <ol class="gets">
+          <li><span>01</span><p><b>Цена понятна заранее</b>Этапы, сроки и что входит в «под ключ» видны до звонка — меньше вопросов «а почему так дорого».</p></li>
+          <li><span>02</span><p><b>Заявка с площадью дома</b>Инженер перезванивает, уже зная размер дома и примерную стоимость.</p></li>
+          <li><span>03</span><p><b>Первый экран со своей историей</b>Стройка идёт сама, пока человек листает. Видеосъёмка не нужна — всё собрано из картинок, страница лёгкая.</p></li>
+        </ol>
+        <p class="note">Цифр продаж здесь нет: компания вымышлена, это демо-проект. Всё остальное работает по-настоящему.</p>
+      </div>
+    </section>
+
+    <section class="under" aria-labelledby="h-tech">
+      <p class="no">Под капотом</p><h2 id="h-tech">Что проверено перед сдачей</h2>
+    <div class="tech">
+      <div><h3>152-ФЗ</h3><p>Согласие на обработку данных и окно политики; без галочки заявка не уходит</p></div>
+      <div><h3>Телефон и большой экран</h3><p>Снимки 390, 1440 и 1920 px и запись прокрутки — смотрел каждый кадр</p></div>
+      <div><h3>Доступность</h3><p>WCAG 2.2 AA: автопроверка axe находит 0 нарушений</p></div>
+      <div><h3>Защита CSP</h3><p>Браузер запускает только скрипты самого сайта</p></div>
+      <div><h3>Лёгкие картинки</h3><p>WebP не больше 300 КБ; учтена настройка «уменьшить движение»</p></div>
+      <div><h3>Автотест</h3><p>На каждом этапе — свой кадр и текст, проверка имени, телефона и расчёта</p></div>
+    </div>
+    </section>
+  </div>
+
+  <section class="wrap more" aria-labelledby="h-more">
+    <p class="eyebrow">Другие работы</p>
+    <h2 id="h-more">Ещё четыре сайта</h2>
+    <div class="strip">
+      <a href="../../#w-yurist"><div class="in"><img src="../../og/yurist.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Юрист <span>Запись</span></div></div></a>
+      <a href="../../#w-prokat"><div class="in"><img src="../../og/prokat.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Прокат <span>Калькулятор</span></div></div></a>
+      <a href="../../#w-fond"><div class="in"><img src="../../og/fond.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Фонд <span>НКО</span></div></div></a>
+      <a href="../../#w-doverennost"><div class="in"><img src="../../og/doverennost.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Бланк <span>Документы</span></div></div></a>
+    </div>
+    <a class="home" href="../../">На главную портфолио</a>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Компании в примерах вымышлены — это демо-проекты.</span>
+  <span>Формы, расчёты и документы в демо работают по-настоящему.</span>
+</footer>
+<script>
+(function(){
+  var d=document;
+  d.documentElement.classList.add('js');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Видео стройки: само идёт, когда на экране (если не включено «уменьшить движение»); кнопка — пауза
+  var v=d.getElementById('vid'),btn=d.getElementById('play'),label=btn.querySelector('span'),icon=btn.querySelector('path'),user=null;
+  function show(){var on=!v.paused;btn.setAttribute('aria-pressed',on);label.textContent=on?'Пауза':'Смотреть';
+    icon.setAttribute('d',on?'M4 2.5h3v11H4zM9 2.5h3v11H9z':'M4 2.5v11l9-5.5z')}
+  v.addEventListener('play',show);v.addEventListener('pause',show);
+  btn.addEventListener('click',function(){user=v.paused;if(v.paused){v.play()}else{v.pause()}});
+
+  // Проявление блоков и запуск видео при появлении на экране
+  var els=[].slice.call(d.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window&&!still){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    els.forEach(function(t){io.observe(t)});
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&user!==false){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(!e.isIntersecting&&!v.paused){v.pause()}
+    })},{threshold:.4}).observe(v);
+  }else{els.forEach(function(t){t.classList.add('seen')})}
+})();
+</script>
+</body>
+</html>
