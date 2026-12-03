@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w3qVBbWv6R/T0JWLdoU9XogbwRsZuAa2iuO4wRIAdH4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q32FxagvYRdwMF3eWnQYr8QIXJ+7V7nw4PAv8Br3Qmg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Сайты, которые продают и считают — портфолио</title>
 <meta name="description" content="Лендинги с записью и заявками, калькуляторы цены, генераторы документов. Пять рабочих демо-проектов.">
 <link rel="canonical" href="https://yusuframasanov-coder.github.io/portfolio/">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Фирменная деталь: метки «+» на пересечениях тонких линий и рисунок горизонталей */
+/* Фирменная деталь: снимки работ стопкой и веером, у каждой работы свой цвет */
 :root{--bg:#f4f3ef;--card:#fbfaf7;--ink:#141413;--t2:#55534d;--line:rgba(20,20,19,.14);--acc:#ff5a1f;--acc-t:#b93a0c;--ease:cubic-bezier(.22,1,.36,1);--pad:max(5vw,16px)}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f2f1ed;--t2:#b3b1aa;--line:rgba(255,255,255,.15);--acc-t:#ff8a5c}.f-prokat{box-shadow:inset 0 0 0 1px var(--line)}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -36,8 +36,6 @@ h2{font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacin
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(100svh,880px);padding-top:64px;padding-bottom:64px}
 h1{font-weight:300;font-size:clamp(44px,7vw,104px);line-height:.98;letter-spacing:-.045em}
 h1 .ln{display:block}
-h1 .ln:nth-child(2){padding-left:.9em}
-h1 .ln:nth-child(3){padding-left:.35em}
 h1 em{font-style:normal;color:var(--acc-t)}
 .lead{margin-top:28px;font-size:18px;color:var(--t2);max-width:34rem}
 .cta{margin-top:32px;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:500;transition:transform .2s var(--ease)}
@@ -63,7 +61,7 @@ h1 .ln:nth-child(2){animation-delay:.08s}h1 .ln:nth-child(3){animation-delay:.16
 .fan .t span{color:var(--t2)}
 
 /* 3. Кадры работ: у каждой свой цвет из её сайта */
-.list{display:grid;gap:24px;padding-top:56px}
+.list{display:grid;gap:24px;padding-top:56px;padding-bottom:96px}
 .frame{--fbg:#ece6da;--fink:#1f1b16;--ft2:#5e554a;--fbtn:#23407a;--fbtnt:#fff;background:var(--fbg);color:var(--fink);border-radius:20px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,3vw,48px);align-items:center;scroll-margin-top:24px}
 .frame .meta{display:flex;gap:12px;font-size:14px;color:var(--ft2)}
 .frame h3{font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em;margin-top:16px}
@@ -80,27 +78,8 @@ h1 .ln:nth-child(2){animation-delay:.08s}h1 .ln:nth-child(3){animation-delay:.16
 .f-fond{--fbg:#e1e9d6;--fink:#1f241c;--ft2:#4c5546;--fbtn:#3f6b3a}
 .f-doverennost{--fbg:#e4e9f2;--fink:#111827;--ft2:#4b5565;--fbtn:#2f5bd3}
 
-/* 4. Как работаю: линии дорисовываются при прокрутке */
-.how{position:relative;padding-top:120px;padding-bottom:120px;margin-top:96px;overflow:hidden}
-.topo{position:absolute;inset:0;width:100%;height:100%;color:var(--line);pointer-events:none}
-.topo path{fill:none;stroke:currentColor;stroke-width:1}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px}
-.step{position:relative;padding:28px 24px 40px;min-height:220px}
-.step::before,.step::after{content:"";position:absolute;background:var(--line);transition:transform 1.2s var(--ease)}
-.step::before{left:0;right:0;top:0;height:1px;transform-origin:left}
-.step::after{top:0;bottom:0;left:0;width:1px;transform-origin:top}
-.steps .edge{position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--line);transform-origin:top;transition:transform 1.2s var(--ease) .45s}
-.steps .base{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left;transition:transform 1.2s var(--ease) .45s}
-.js .steps:not(.seen) .step::before,.js .steps:not(.seen) .base{transform:scaleX(0)}
-.js .steps:not(.seen) .step::after,.js .steps:not(.seen) .edge{transform:scaleY(0)}
-.step:nth-child(2)::before,.step:nth-child(2)::after{transition-delay:.1s}.step:nth-child(3)::before,.step:nth-child(3)::after{transition-delay:.2s}.step:nth-child(4)::before,.step:nth-child(4)::after{transition-delay:.3s}
-.step .n{font-size:14px;font-weight:500;color:var(--acc-t)}
-.step h3{font-weight:500;font-size:20px;margin-top:40px;letter-spacing:-.01em}
-.step p{margin-top:8px;color:var(--t2);font-size:15px}
-.plus{position:absolute;width:15px;height:15px;color:var(--acc);margin:-7px 0 0 -7px}
-.plus path{stroke:currentColor;stroke-width:1.5}
 
-/* 5. Подвал */
+/* 4. Подвал */
 footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;color:var(--t2);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
@@ -108,19 +87,13 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
   .stack{max-width:560px}
   .frame{grid-template-columns:1fr}
   .frame .shot{order:-1}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  h1 .ln:nth-child(2){padding-left:.5em}
   .works{padding-top:64px}
   .fan{height:auto;margin:32px calc(-1*var(--pad)) 0;padding:8px var(--pad) 24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none}
   .fan::-webkit-scrollbar{display:none}
   .fan a{position:static;flex:0 0 78%;margin:0;transform:none!important;scroll-snap-align:start}
   .fan a:hover .in{transform:none}
-  .how{padding-top:72px;padding-bottom:72px;margin-top:64px}
-  .steps{grid-template-columns:1fr}
-  .step{min-height:0;padding:24px 16px 32px}
-  .step h3{margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -194,30 +167,6 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
     </div>
   </section>
 
-  <section class="how" aria-labelledby="h-how">
-    <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <path d="M-20 420C180 360 300 470 520 410S860 300 1220 380"/>
-      <path d="M-20 460C200 400 320 510 540 450S880 340 1220 420"/>
-      <path d="M-20 500C220 440 340 550 560 490S900 380 1220 460"/>
-      <path d="M-20 540C240 480 360 590 580 530S920 420 1220 500"/>
-      <path d="M760 120c90-40 210-20 240 50s-60 120-160 110-170-120-80-160z"/>
-      <path d="M730 100c120-60 270-30 300 60s-80 160-210 145-210-145-90-205z"/>
-      <path d="M700 80c150-80 330-40 360 70s-100 200-260 180-250-170-100-250z"/>
-    </svg>
-    <div class="wrap" style="position:relative">
-      <p class="eyebrow">Как работаю</p>
-      <h2 id="h-how">Четыре шага от брифа до публикации</h2>
-      <div class="steps" id="steps">
-        <div class="step"><span class="n">01</span><h3>Бриф и тексты</h3><p>Узнаю, что вы продаёте и кому. Пишу тексты простым языком, без воды.</p></div>
-        <div class="step"><span class="n">02</span><h3>Макет на «ок»</h3><p>Показываю схему страниц до вёрстки — правки вносим, пока это дёшево.</p></div>
-        <div class="step"><span class="n">03</span><h3>Вёрстка и проверки</h3><p>Каждую страницу проверяет автотест: телефон, формы, доступность, защита.</p></div>
-        <div class="step"><span class="n">04</span><h3>Публикация</h3><p>Выкладываю сайт и показываю, как самому поменять тексты и цены.</p></div>
-        <span class="edge" aria-hidden="true"></span><span class="base" aria-hidden="true"></span>
-        <svg class="plus" style="left:0;top:0" viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M7.5 0v15M0 7.5h15"/></svg>
-        <svg class="plus" style="left:100%;top:100%" viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M7.5 0v15M0 7.5h15"/></svg>
-      </div>
-    </div>
-  </section>
 </main>
 <footer class="wrap">
   <span>Компании в примерах вымышлены — это демо-проекты.</span>
@@ -258,8 +207,8 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
   window.addEventListener('resize',ask);
   spread();
 
-  // 3–4. Кадры работ и линии «Как работаю» проявляются при прокрутке
-  var targets=[].slice.call(d.querySelectorAll('.shot,#steps'));
+  // 3. Кадры работ проявляются при прокрутке
+  var targets=[].slice.call(d.querySelectorAll('.shot'));
   if('IntersectionObserver' in window&&!still.matches){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
     targets.forEach(function(t){io.observe(t)});
