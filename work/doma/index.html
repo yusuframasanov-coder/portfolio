@@ -20,10 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Кейс «Основы». Стиль главной; блок А и видео — в цветах самой работы */
+/* Кейс «Основы» — собран tools/case_pages.py из tools/case_template.html. Стиль главной; блок А и видео — в цветах самой работы */
 :root{--bg:#f4f3ef;--card:#fbfaf7;--ink:#141413;--t2:#55534d;--line:rgba(20,20,19,.14);--acc:#ff5a1f;--acc-t:#b93a0c;--ease:cubic-bezier(.22,1,.36,1);--pad:max(5vw,16px);
-  --fbg:#e9e2d4;--fink:#1d1f1a;--ft2:#4f554b;--fbtn:#2c4a3b}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f2f1ed;--t2:#b3b1aa;--line:rgba(255,255,255,.15);--acc-t:#ff8a5c}}
+  --fbg:#e9e2d4;--fink:#1d1f1a;--ft2:#4f554b;--fbtn:#2c4a3b;--fbtnt:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f2f1ed;--t2:#b3b1aa;--line:rgba(255,255,255,.15);--acc-t:#ff8a5c}.case,.film{box-shadow:inset 0 0 0 1px var(--line)}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -46,9 +46,9 @@ p{max-width:40rem}
 h1{font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.045em;margin-top:16px;max-width:14ch}
 .case .lead{margin-top:20px;font-size:18px;color:var(--ft2);max-width:36rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--fbtn);color:#fff;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--fbtn);color:var(--fbtnt);text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:500;transition:transform .2s var(--ease)}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--fink);box-shadow:inset 0 0 0 1px rgba(29,31,26,.3)}
+.btn.ghost{background:transparent;color:var(--fink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fink) 30%,transparent)}
 .case .btn:focus-visible{outline-color:var(--fink)}
 .screen{margin-top:clamp(32px,4vw,56px);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 32px 64px -32px rgba(0,0,0,.4)}
 .screen img{display:block;width:100%;height:auto}
@@ -68,7 +68,7 @@ h1{font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-
 .part .txt>p.big{color:var(--ink);font-size:clamp(20px,2vw,24px);line-height:1.4;letter-spacing:-.01em}
 .no{font-size:14px;font-weight:500;color:var(--acc-t)}
 .film{margin-top:40px;background:var(--fbg);border-radius:20px;padding:clamp(12px,2vw,24px)}
-.film .v{position:relative;border-radius:12px;overflow:hidden;background:#efe9de}
+.film .v{position:relative;border-radius:12px;overflow:hidden;background:var(--fbg);box-shadow:0 0 0 1px color-mix(in srgb,var(--fink) 12%,transparent)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .play{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(20,20,19,.78);color:#fff;font:500 14px/1 Manrope,system-ui,sans-serif;padding:10px 16px;cursor:pointer;transition:background-color .2s var(--ease)}
 .play:hover{background:rgba(20,20,19,.92)}
@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
         <video id="vid" src="media/build.mp4" poster="media/build.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Запись прокрутки: участок, фундамент, каркас, стены и кровля, крыльцо, затем проекты"></video>
         <button class="play" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Смотреть</span></button>
       </div>
-      <figcaption>Запись прокрутки сайта на экране 1920 px, 9 секунд, без звука</figcaption>
+      <figcaption>Запись прокрутки сайта на экране 1920 px, 27 секунд, без звука</figcaption>
     </figure>
 
     <div class="phones reveal" role="region" tabindex="0" aria-label="Сайт на телефоне">
@@ -217,10 +217,10 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
     <p class="eyebrow">Другие работы</p>
     <h2 id="h-more">Ещё четыре сайта</h2>
     <div class="strip">
-      <a href="../../#w-yurist"><div class="in"><img src="../../og/yurist.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Юрист <span>Запись</span></div></div></a>
-      <a href="../../#w-prokat"><div class="in"><img src="../../og/prokat.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Прокат <span>Калькулятор</span></div></div></a>
-      <a href="../../#w-fond"><div class="in"><img src="../../og/fond.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Фонд <span>НКО</span></div></div></a>
-      <a href="../../#w-doverennost"><div class="in"><img src="../../og/doverennost.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Бланк <span>Документы</span></div></div></a>
+      <a href="../yurist/"><div class="in"><img src="../../og/yurist.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Юрист <span>Запись</span></div></div></a>
+      <a href="../prokat/"><div class="in"><img src="../../og/prokat.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Прокат <span>Калькулятор</span></div></div></a>
+      <a href="../fond/"><div class="in"><img src="../../og/fond.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Фонд <span>НКО</span></div></div></a>
+      <a href="../doverennost/"><div class="in"><img src="../../og/doverennost.jpg" alt="" width="1200" height="630" loading="lazy"><div class="t">Бланк <span>Документы</span></div></div></a>
     </div>
     <a class="home" href="../../">На главную портфолио</a>
   </section>
