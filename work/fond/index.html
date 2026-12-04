@@ -87,12 +87,6 @@ h1{font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-
 .gets b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
 .note{margin-top:20px;font-size:14px;color:var(--t2)}
 
-/* Г. Под капотом */
-.under{padding-top:clamp(56px,7vw,96px)}
-.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:32px}
-.tech div{background:var(--bg);padding:20px 24px}
-.tech p{margin-top:4px;font-size:15px;color:var(--t2)}
-
 /* Д. Другие работы */
 .more{padding-top:clamp(56px,7vw,96px);padding-bottom:64px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
@@ -112,7 +106,6 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
 @media (max-width:900px){
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .part{grid-template-columns:1fr;gap:16px}
-  .tech{grid-template-columns:1fr 1fr}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding-left:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none}
   .strip::-webkit-scrollbar{display:none}
   .strip a{flex:0 0 72%;scroll-snap-align:start}
@@ -123,7 +116,6 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
   .phones::-webkit-scrollbar{display:none}
   .phones:focus-visible{outline:2px solid var(--acc-t);outline-offset:4px;border-radius:12px}
 .phones figure{flex:0 0 64%;scroll-snap-align:start}
-  .tech{grid-template-columns:1fr}
   .play{right:8px;bottom:8px;padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -200,17 +192,6 @@ footer{border-top:1px solid var(--line);padding-top:32px;padding-bottom:48px;col
       </div>
     </section>
 
-    <section class="under" aria-labelledby="h-tech">
-      <p class="no">Под капотом</p><h2 id="h-tech">Что проверено перед сдачей</h2>
-    <div class="tech">
-      <div><h3>152-ФЗ</h3><p>Согласие на обработку данных и окно политики; без галочки заявка не уходит</p></div>
-      <div><h3>Телефон и компьютер</h3><p>Снимки 390 и 1440 px, запись проверена по кадрам</p></div>
-      <div><h3>Доступность</h3><p>WCAG 2.2 AA: автопроверка axe находит 0 нарушений</p></div>
-      <div><h3>Защита CSP</h3><p>Браузер запускает только скрипты самого сайта</p></div>
-      <div><h3>Текущий месяц</h3><p>Отчёт сам показывает нынешний месяц — проверено автотестом</p></div>
-      <div><h3>Расписание без накладок</h3><p>Сборка наборов не совпадает по времени с выдачей</p></div>
-    </div>
-    </section>
   </div>
 
   <section class="wrap more" aria-labelledby="h-more">
