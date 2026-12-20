@@ -1,0 +1,1 @@
+python -I -X utf8 "${PORTFOLIO_SRC:?}/tools/site_verify.py"
